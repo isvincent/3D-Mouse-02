@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>i滑鼠｜3D 拆解實驗室</title>
+  <meta name="description" content="以可拆解的 3D 模型認識光學滑鼠，在實驗中探索感測器、微動開關與滾輪。">
+  <meta name="theme-color" content="#103e32">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph（分享預覽） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="i滑鼠｜3D 拆解實驗室">
+  <meta property="og:description" content="以可拆解的 3D 模型認識光學滑鼠，在實驗中探索感測器、微動開關與滾輪。">
+  <meta property="og:image" content="icons/icon-512.png">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="i滑鼠拆解">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="mark"><svg viewBox="0 0 24 28" fill="none" aria-hidden="true"><rect x="5" y="2" width="14" height="24" rx="7" stroke="#d7ff9d" stroke-width="2"/><path d="M12 6v6" stroke="#d7ff9d" stroke-width="2" stroke-linecap="round"/></svg></span>i滑鼠</div><button id="sound" class="sound" aria-pressed="false">音效關閉</button></div></header>
+<main><div class="hero"><div><h1>3D 滑鼠拆解實驗室</h1><p>從手指按下的那一刻，到螢幕上的游標移動。</p></div><div id="progress" class="progress"></div></div>
+<nav class="tabs" aria-label="學習模式"><button data-tab="parts" aria-pressed="true">結構拆解</button><button data-tab="lab" aria-pressed="false">原理實驗</button><button data-tab="use" aria-pressed="false">操作指南</button><button data-tab="quiz" aria-pressed="false">自我檢測</button></nav>
+<div class="workspace"><section class="view" aria-label="三維滑鼠實驗台">
+<div class="stage" id="stage"><div class="stageTop"><span class="tag" id="stageTag">無線光學滑鼠 · 爆炸視圖</span><button id="guide">請教助教</button></div><p class="stageStatus" id="stageStatus" hidden>此瀏覽器無法啟用 WebGL。仍可使用零件說明、模擬與測驗。</p><div id="guideText" class="guideText" hidden><p id="guideLine"></p><button id="guideClose">收起提示</button></div><p class="hint">拖曳旋轉 · 滾輪／雙指縮放 · 點零件查看</p></div>
+<div class="bar"><button id="home">回到全景</button><button id="bottom">看底部</button><button id="play" class="primary">播放拆解</button><label class="range">拆解程度 <input id="explode" aria-label="拆解程度" type="range" min="0" max="100" value="78"><output id="percent">78%</output></label></div></section>
+<aside class="side">
+<section id="parts"><h2>選擇一個零件</h2><div id="deck" class="deck"></div><div id="reading" class="reading" aria-live="polite"></div></section>
+<section id="lab" hidden><h2>輸入訊號實驗</h2><div class="controls"><label>感度（CPI）<select id="cpi"><option>400</option><option selected>800</option><option>1600</option><option>3200</option></select></label><label>桌面材質<select id="surface"><option value="mat">有紋理滑鼠墊</option><option value="glass">透明玻璃*</option></select></label><label>傳輸方式<select id="transport"><option>USB 有線</option><option selected>2.4 GHz 接收器</option><option>藍牙</option></select></label><label>感測器高度<select id="heightSetting"><option value="near">貼近表面</option><option value="lift">抬起滑鼠</option></select></label></div>
+<p class="small">拖曳方格內任一處，或聚焦後按方向鍵。可用「向右 1 吋」固定距離比較。</p><div id="pad" class="pad" tabindex="0" aria-label="模擬滑鼠移動區，方向鍵可移動"><span id="cursor"></span></div>
+<div class="row"><button data-action="move">向右 1 吋</button><button data-action="reset">歸零</button></div>
+<div class="frames"><div><small>前一幀（示意）</small><canvas id="frameA" width="24" height="12"></canvas></div><div><small>目前幀（示意）</small><canvas id="frameB" width="24" height="12"></canvas></div></div>
+<div class="data"><div><small>累計 X / Y 計數</small><strong id="xy">0 / 0</strong></div><div><small>左／右鍵</small><strong id="clicks">0 / 0</strong></div><div><small>捲動刻度</small><strong id="scrollCount">0</strong></div></div>
+<div class="row"><button data-action="left">按左鍵</button><button data-action="right">按右鍵</button><button data-action="up">向上滾</button><button data-action="down">向下滾</button></div>
+<p id="signal" class="small" aria-live="polite">等待輸入訊號。</p><p class="small">*以一般光學感測器示意。玻璃追蹤與抬升距離會因型號而異。</p></section>
+<section id="use" hidden><h2>連線與日常操作</h2>
+<details open><summary>如何接上電腦？</summary><ul><li><b>USB 有線</b>：接上電腦的資料埠，一般可直接使用。</li><li><b>2.4 GHz 無線</b>：裝電池或充電、開機，插入相容的 USB 接收器。</li><li><b>藍牙</b>：讓滑鼠進入配對模式，到電腦的藍牙設定新增裝置。</li></ul></details>
+<details><summary>單擊、雙擊、拖曳與捲動</summary><p>單擊通常用來選取，快速雙擊常用於開啟檔案。按住主按鍵並移動可拖曳，放開完成操作。次要按鍵通常開啟快捷選單，滾輪用於捲動，按下滾輪在部分應用程式會觸發中鍵功能。</p></details>
+<details><summary>調整游標與排除故障</summary><p>Windows 11 可從「設定 › 藍牙與裝置 › 滑鼠」調整主按鍵、游標速度與捲動。游標跳動時，可先換到有紋理的滑鼠墊，清除感測孔周圍灰塵。無線滑鼠失去連線時，可依序檢查電量、電源、接收器或藍牙配對。</p></details>
+<details><summary>常見滑鼠有什麼差別？</summary><p>辦公型常著重握感與續航，遊戲型可能增加側鍵、CPI 切換及回報率設定，人體工學型可能改變握持角度。LED 與雷射都可用於光學追蹤，表面相容性須看實際型號。軌跡球則是轉動球體來控制游標。</p></details></section>
+<section id="quiz" hidden><h2>自我檢測</h2><p class="small" id="quizState"></p><p id="question"></p><div id="answers" class="answers"></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="next" class="primary" hidden>下一題</button></section>
+</aside></div>
+<section class="below"><h2>帶著三個問題做實驗</h2>
+<details><summary>移動距離一樣，CPI 加倍會發生什麼事？</summary><p>在滑鼠墊模式依序用 800 與 1600 CPI 各做一次「向右 1 吋」，每次先歸零。比較 X 計數。實際螢幕位移還會受系統速度與加速設定影響。</p></details>
+<details><summary>抬起滑鼠再移動，感測影像與 X／Y 計數會如何改變？</summary><p>在同一感度下，比較貼近與抬起兩種設定。從前後兩幀的紋理差異，解釋為何抬高超出有效追蹤範圍時通常沒有位移回報。</p></details>
+<details><summary>游標沒移動，為何仍能收到點擊或捲動？</summary><p>保持滑鼠靜止，按左鍵並轉動滾輪。比較三個儀表。位移、按鍵與滾輪由不同元件產生，再由控制晶片整理並傳給電腦。</p></details>
+<details><summary>教學資料來源</summary><p class="refs"><a href="https://bdml.stanford.edu/twiki/pub/Rise/OpticalDisplacementSensor/ADNS2051.pdf" target="_blank" rel="noopener">Agilent 光學感測器規格書</a><a href="https://support.microsoft.com/en-us/windows/hardware/input-devices/change-mouse-settings" target="_blank" rel="noopener">Microsoft 滑鼠設定</a><a href="https://support.logi.com/hc/en-150/articles/360023302074-M185-Technical-Specifications" target="_blank" rel="noopener">Logitech 無線光學滑鼠規格</a></p></details>
+</section></main>
+
+  <noscript><p style="padding:2rem;text-align:center">此網站需要啟用 JavaScript 才能顯示 3D 場景。</p></noscript>
+
+  <script src="js/app.js"></script>
+  <script defer src="js/pwa.js"></script>
+</body>
+</html>
